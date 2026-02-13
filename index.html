@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Valentine ❤️</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  background:radial-gradient(circle at top,#2b0033,#090012);
+  color:#fff;
+  overflow:hidden;
+}
+
+/* pages */
+.page{
+  display:none;
+  height:100vh;
+  padding:25px;
+  text-align:center;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  gap:20px;
+}
+.page.active{display:flex;}
+
+h1{
+  font-size:2.2rem;
+  text-shadow:0 0 12px #ff7eb3;
+}
+p{
+  font-size:1.1rem;
+  max-width:340px;
+  line-height:1.6;
+  color:#ffd6ea;
+}
+
+/* buttons */
+button{
+  padding:12px 30px;
+  border:none;
+  border-radius:30px;
+  background:#ff7eb3;
+  color:#290014;
+  font-size:1rem;
+  font-weight:600;
+  cursor:pointer;
+}
+
+/* floating hearts */
+.heart{
+  position:fixed;
+  bottom:-20px;
+  font-size:18px;
+  animation:float 6s linear infinite;
+}
+@keyframes float{
+  from{transform:translateY(0);opacity:1;}
+  to{transform:translateY(-120vh);opacity:0;}
+}
+
+/* candle */
+.candle{
+  width:20px;
+  height:60px;
+  background:#fff3d4;
+  border-radius:5px;
+  position:relative;
+  box-shadow:0 0 15px #ffdd99;
+}
+.flame{
+  position:absolute;
+  top:-18px;
+  left:50%;
+  transform:translateX(-50%);
+  width:14px;
+  height:22px;
+  background:orange;
+  border-radius:50% 50% 50% 50%;
+  animation:flicker 1s infinite;
+  box-shadow:0 0 20px orange;
+}
+@keyframes flicker{
+  0%{transform:translateX(-50%) scale(1);}
+  50%{transform:translateX(-50%) scale(1.1);}
+  100%{transform:translateX(-50%) scale(1);}
+}
+
+/* gifts */
+.gift{
+  font-size:4.5rem;
+  cursor:pointer;
+  transition:.3s;
+}
+.gift:active{
+  transform:scale(1.4) rotate(10deg);
+}
+
+.pop{
+  animation:pop 1s ease;
+}
+@keyframes pop{
+  0%{transform:scale(0);}
+  60%{transform:scale(1.4);}
+  100%{transform:scale(1);}
+}
+
+.message{
+  display:none;
+  font-size:1.05rem;
+  color:#ffe3f2;
+  animation:fadeIn 1.2s ease;
+}
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(15px);}
+  to{opacity:1;transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active">
+  <div class="candle"><div class="flame"></div></div>
+  <h1>Hey My Valentine ❤️</h1>
+  <p>A candle-night surprise made just for you.</p>
+  <button onclick="next()">Start 💖</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page">
+  <h1>Happy Valentine’s Day 💌</h1>
+  <p>Apne meri life bohot jyada beautiful banai hai mai promise krti hu apko hamesha pyaar aur respect dungi ❤ </p>
+  <button onclick="next()">Next ➜</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page">
+  <h1>You Matter 🌙</h1>
+  <p>Aap voh roshni ho meri life ke joh hamesha Khushiya lati h 🌟 </p>
+  <button onclick="next()">Next ➜</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page">
+  <h1>Tap the Teddy 🧸</h1>
+  <div class="gift" onclick="showGift(this,'hugMsg')">🧸</div>
+  <p class="message" id="hugMsg">This teddy carries all my hugs for you 🤍</p>
+  <button onclick="next()">Next ➜</button>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page">
+  <h1>Tap the Kiss 💋</h1>
+  <div class="gift" onclick="showGift(this,'kissMsg')">💋</div>
+  <p class="message" id="kissMsg">A sweet kiss just for you 💕</p>
+  <button onclick="next()">Next ➜</button>
+</div>
+
+<!-- PAGE 6 -->
+<div class="page">
+  <h1>Tap the Rose 🌹</h1>
+  <div class="gift" onclick="showGift(this,'roseMsg')">🌹</div>
+  <p class="message" id="roseMsg">A rose for love, respect & forever 🌹</p>
+  <button onclick="next()">Next ➜</button>
+</div>
+
+<!-- PAGE 7 -->
+<div class="page">
+  <h1>Under Candlelight 🕯️</h1>
+  <p>Har moment apke sath magical lagta hai shona ❤ </p>
+  <button onclick="next()">Next ➜</button>
+</div>
+
+<!-- PAGE 8 -->
+<div class="page">
+  <h1>Thank You 💖</h1>
+  <p>For everything love mere efforts apke pyaar ke samne kuch nhi h </p>
+  <button onclick="next()">Final ➜</button>
+</div>
+
+<!-- PAGE 9 -->
+<div class="page">
+  <h1>Forever Valentine ❤️</h1>
+  <p>Yeh candle ki roshni bhale hi kam ho jaye par apke liye mera pyaar kabhi kam nhi hoga promie 😘.</p>
+</div>
+<!-- PAGE 10 – QUESTION -->
+<div class="page">
+  <h1>Will You Be My Valentine? 💘</h1>
+
+  <div class="question-box">
+    <button onclick="yesValentine()">YES 💖</button>
+    <button id="noBtn" onclick="moveNo()">NO 🙈</button>
+  </div>
+
+  <p class="yesMsg" id="yesMsg">Yayyy! You just made my heart very happy 💕</p>
+</div>
+
+<script>
+let pages=document.querySelectorAll('.page');
+let i=0;
+function next(){
+  pages[i].classList.remove('active');
+  i++;
+  pages[i].classList.add('active');
+}
+
+/* clickable gift animation */
+function showGift(el,msgId){
+  el.classList.add('pop');
+  document.getElementById(msgId).style.display='block';
+}
+
+/* floating hearts */
+function heart(){
+  const h=document.createElement('div');
+  h.className='heart';
+  h.innerHTML='❤️';
+  h.style.left=Math.random()*100+'vw';
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+}
+setInterval(heart,400);
+</script>
+
+</body>
+</html>
